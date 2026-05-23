@@ -142,6 +142,9 @@ function renderTimeline(events, filterApplied) {
 
     const isTodayEvent = event.title === t('today');
     const catLabel = translateCategory(category);
+    // Use Arabic fields when language is Arabic
+    const eventTitle = (currentLang === LANG.AR && event.titleAr) ? event.titleAr : event.title;
+    const eventDesc = (currentLang === LANG.AR && event.descriptionAr) ? event.descriptionAr : event.description;
     html += `
       <div class="event-card" data-category="${category}" style="animation-delay: ${index * 0.02}s">
         <div class="event-card-inner">
@@ -149,8 +152,8 @@ function renderTimeline(events, filterApplied) {
             ${formatDate(event.date)}
             <span class="event-category-tag">${catLabel}</span>
           </div>
-          <div class="event-title" style="${isTodayEvent ? 'color: var(--accent-gold);' : ''}">${event.title}</div>
-          <div class="event-description">${event.description}</div>
+          <div class="event-title" style="${isTodayEvent ? 'color: var(--accent-gold);' : ''}">${eventTitle}</div>
+          <div class="event-description">${eventDesc}</div>
         </div>
       </div>
     `;
