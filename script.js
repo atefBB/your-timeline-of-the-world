@@ -36,7 +36,7 @@ function formatDate(dateStr) {
   if (currentLang === LANG.AR) {
     return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
   }
-  return `${MONTHS_EN[d.getMonth()]} ${String(d.getDate()).padStart(2, '0')}, ${d.getFullYear()}`;
+  return `${String(d.getDate()).padStart(2, '0')} ${MONTHS_EN[d.getMonth()]} ${d.getFullYear()}`;
 }
 
 function getYear(dateStr) {
