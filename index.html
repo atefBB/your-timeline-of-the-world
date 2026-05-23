@@ -1,21 +1,22 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Timeline of the World</title>
+  <title data-i18n="app.title">Your Timeline of the World</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="hero">
     <div class="hero-bg"></div>
     <div class="hero-content">
+      <button id="langToggle" class="lang-toggle" aria-label="Switch to Arabic" title="Switch language">العربية</button>
       <div class="hero-icon">&#9200;</div>
-      <h1>Your Timeline of the World</h1>
-      <p class="hero-subtitle">Enter your birth date and explore the history that unfolded around you</p>
+      <h1 data-i18n="app.title">Your Timeline of the World</h1>
+      <p class="hero-subtitle" data-i18n="app.subtitle">Enter your birth date and explore the history that unfolded around you</p>
       <div class="input-group">
         <div class="date-input-wrapper">
           <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -27,7 +28,7 @@
           <input type="date" id="birthDate" aria-label="Select your birth date">
         </div>
         <button id="exploreBtn">
-          <span>Explore Timeline</span>
+          <span data-i18n="explore.btn">Explore Timeline</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"/>
             <polyline points="12 5 19 12 12 19"/>
@@ -40,19 +41,19 @@
   <div id="timelineSection" class="timeline-section hidden">
     <div class="timeline-header">
       <div class="header-stats">
-        <span class="stat"><span id="eventCount" class="stat-number">0</span> events</span>
+        <span class="stat"><span id="eventCount" class="stat-number">0</span> <span data-i18n="events.label">events</span></span>
         <span class="stat-divider">|</span>
         <span class="stat"><span id="yearRange" class="stat-number"></span></span>
       </div>
       <div class="filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="politics">Politics</button>
-        <button class="filter-btn" data-filter="science">Science</button>
-        <button class="filter-btn" data-filter="technology">Tech</button>
-        <button class="filter-btn" data-filter="culture">Culture</button>
-        <button class="filter-btn" data-filter="disasters">Disasters</button>
-        <button class="filter-btn" data-filter="sports">Sports</button>
-        <button class="filter-btn" data-filter="space">Space</button>
+        <button class="filter-btn active" data-filter="all" data-i18n="filter.all">All</button>
+        <button class="filter-btn" data-filter="politics" data-i18n="filter.politics">Politics</button>
+        <button class="filter-btn" data-filter="science" data-i18n="filter.science">Science</button>
+        <button class="filter-btn" data-filter="technology" data-i18n="filter.technology">Tech</button>
+        <button class="filter-btn" data-filter="culture" data-i18n="filter.culture">Culture</button>
+        <button class="filter-btn" data-filter="disasters" data-i18n="filter.disasters">Disasters</button>
+        <button class="filter-btn" data-filter="sports" data-i18n="filter.sports">Sports</button>
+        <button class="filter-btn" data-filter="space" data-i18n="filter.space">Space</button>
       </div>
     </div>
     <div id="timelineContainer" class="timeline-container">
@@ -71,10 +72,11 @@
   </div>
 
   <footer class="footer">
-    <p>Data compiled from historical records &middot; Events shown from 1900 to present</p>
+    <p data-i18n="footer.text">Data compiled from historical records &middot; Events shown from 1900 to present</p>
   </footer>
 
   <script src="events.js"></script>
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

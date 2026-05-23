@@ -33,12 +33,47 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* RTL Arabic font override */
+body.rtl {
+  font-family: 'Tajawal', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== Language Toggle ===== */
+.lang-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 10;
+}
+
+.lang-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* RTL: flip the language toggle position */
+[dir="rtl"] .lang-toggle {
+  right: auto;
+  left: 1rem;
 }
 
 .hidden {
@@ -74,6 +109,7 @@ body {
   position: relative;
   text-align: center;
   padding: 2rem;
+  padding-top: 4rem;
   max-width: 640px;
   animation: fadeInUp 1s ease-out;
 }
@@ -320,6 +356,12 @@ button#exploreBtn:active {
   z-index: 0;
 }
 
+/* RTL: flip timeline line to right */
+[dir="rtl"] .timeline-line {
+  left: auto;
+  right: 24px;
+}
+
 .timeline-events {
   position: relative;
   z-index: 1;
@@ -337,8 +379,14 @@ button#exploreBtn:active {
   opacity: 0;
 }
 
-.event-card-inner:hover {
-  transform: translateX(4px);
+/* RTL: flip event card padding */
+[dir="rtl"] .event-card {
+  padding-left: 0;
+  padding-right: 60px;
+}
+
+[dir="rtl"] .event-card-inner:hover {
+  transform: translateX(-4px);
 }
 
 @keyframes slideIn {
@@ -362,6 +410,12 @@ button#exploreBtn:active {
   background: var(--bg-primary);
   z-index: 2;
   transition: var(--transition);
+}
+
+/* RTL: flip dot position */
+[dir="rtl"] .event-card::before {
+  left: auto;
+  right: 17px;
 }
 
 .event-card:hover::before {
@@ -414,6 +468,14 @@ button#exploreBtn:active {
   margin-left: 0.5rem;
 }
 
+/* RTL: no uppercase for Arabic category tags */
+[dir="rtl"] .event-category-tag {
+  text-transform: none;
+  letter-spacing: 0;
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
 .event-card[data-category="politics"] .event-category-tag { background: rgba(80, 144, 240, 0.15); color: var(--accent-blue); }
 .event-card[data-category="science"] .event-category-tag { background: rgba(80, 200, 120, 0.15); color: var(--accent-green); }
 .event-card[data-category="technology"] .event-category-tag { background: rgba(64, 200, 224, 0.15); color: var(--accent-cyan); }
@@ -444,6 +506,12 @@ button#exploreBtn:active {
   padding-bottom: 0.5rem;
   margin-bottom: 0.5rem;
   margin-top: 0.5rem;
+}
+
+/* RTL: flip year separator */
+[dir="rtl"] .year-separator {
+  padding-left: 0;
+  padding-right: 60px;
 }
 
 .year-separator-content {
@@ -530,6 +598,7 @@ button#exploreBtn:active {
 @media (max-width: 600px) {
   .hero-content {
     padding: 1.5rem;
+    padding-top: 4rem;
   }
 
   .timeline-section {
@@ -569,6 +638,39 @@ button#exploreBtn:active {
 
   .year-separator-content {
     font-size: 1.15rem;
+  }
+
+  /* RTL mobile overrides */
+  [dir="rtl"] .event-card {
+    padding-left: 0;
+    padding-right: 48px;
+  }
+
+  [dir="rtl"] .event-card::before {
+    left: auto;
+    right: 9px;
+  }
+
+  [dir="rtl"] .timeline-line {
+    left: auto;
+    right: 16px;
+  }
+
+  [dir="rtl"] .year-separator {
+    padding-left: 0;
+    padding-right: 48px;
+  }
+
+  .lang-toggle {
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  [dir="rtl"] .lang-toggle {
+    right: auto;
+    left: 0.75rem;
   }
 }
 
